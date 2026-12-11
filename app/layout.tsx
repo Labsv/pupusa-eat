@@ -8,8 +8,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: { default: "pupusa.eat", template: "%s · pupusa.eat" },
-  description: "Encuentra pupuserías y comedores cerca de ti en El Salvador.",
+  title: "pupusa.eat · Mapa de pupuserías",
+  description: "Encuentra pupuserías y comedores de El Salvador en el mapa.",
 };
 
 export default function RootLayout({
@@ -18,8 +18,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es" className={`${inter.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col font-sans">{children}</body>
+    <html
+      lang="es"
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+    >
+      <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );
 }
