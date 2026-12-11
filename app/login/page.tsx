@@ -1,13 +1,13 @@
 import { cookies } from "next/headers";
 import Link from "next/link";
 import { createClient } from "@/utils/supabase/server";
-import { signInWithOAuth, signOut } from "./actions";
+import { signInWithGoogle, signOut } from "./actions";
 
 export default async function LoginPage({
   searchParams,
-}: {
+}: Readonly<{
   searchParams: Promise<{ error?: string }>;
-}) {
+}>) {
   const { error } = await searchParams;
   const supabase = createClient(await cookies());
   const { data } = await supabase.auth.getClaims();
@@ -47,21 +47,12 @@ export default async function LoginPage({
               </p>
             )}
 
-            <form action={signInWithOAuth.bind(null, "google")}>
+            <form action={signInWithGoogle}>
               <button
                 type="submit"
                 className="h-11 w-full rounded-full border border-black/10 bg-white px-5 font-medium text-black hover:bg-zinc-100 dark:border-white/15"
               >
                 Continuar con Google
-              </button>
-            </form>
-
-            <form action={signInWithOAuth.bind(null, "apple")}>
-              <button
-                type="submit"
-                className="h-11 w-full rounded-full bg-black px-5 font-medium text-white hover:bg-zinc-800 dark:border dark:border-white/15"
-              >
-                Continuar con Apple
               </button>
             </form>
           </div>
