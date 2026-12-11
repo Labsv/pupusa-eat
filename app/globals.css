@@ -1,26 +1,42 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Tokens de diseño de pupusa.eat (extraídos del Figma). Solo tema claro. */
+@theme {
+  --color-background: #faf9f5;
+  --color-foreground: #383a2b;
+  --color-surface: #ffffff;
+  --color-ink: #383a2b; /* texto principal y botón oscuro */
+  --color-navy: #0c1428; /* logo, enlaces y botones outline */
+  --color-muted: #747468; /* texto secundario, ayudas, placeholders */
+  --color-line: #e4e2da; /* borde de tarjetas y divisores */
+  --color-input: #b4b4ac; /* borde de campos */
+  --color-disabled: #a3a399;
+  --color-brand: #af382c; /* rojo: chips, selección */
+  --color-brand-hover: #962f24;
+  --color-brand-soft: #fcf1ef;
+  --color-brand-line: #d6b0ad;
+  --color-accent: #ea580c; /* naranja: pin, ".eat" */
+  --color-success: #16883f;
+
+  /* Mapa estático ilustrativo */
+  --color-map-base: #f1f0ea;
+  --color-map-block: #e9e6de;
+  --color-map-park: #d7e8c8;
+  --color-map-road: #f7e08c;
+
+  --radius-card: 0.75rem;
+  --shadow-card: 0 1px 2px rgb(56 58 43 / 0.06), 0 2px 8px rgb(56 58 43 / 0.06);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  color-scheme: light;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-background);
+  color: var(--color-foreground);
 }
