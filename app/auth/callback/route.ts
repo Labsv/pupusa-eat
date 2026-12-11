@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { cookies } from "next/headers";
 import { createClient } from "@/utils/supabase/server";
 
-// Supabase redirects here after Google/Apple sign-in with a one-time `code`.
+// Supabase redirects here after Google sign-in with a one-time `code`.
 // We exchange it for a session (stored in cookies) and send the user on.
 export async function GET(request: NextRequest) {
   const { searchParams, origin } = new URL(request.url);
