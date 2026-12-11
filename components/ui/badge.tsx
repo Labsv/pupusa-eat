@@ -4,10 +4,10 @@ import { cn } from "@/lib/cn";
 export type BadgeVariant = "brand" | "neutral";
 
 const variants: Record<BadgeVariant, string> = {
-  // "Registro gratuito", "Pupusería", "Solo pupuserías": contorno rojo sobre fondo suave.
-  brand: "border-brand-line bg-brand-soft text-brand",
-  // "Opcional": gris.
-  neutral: "border-line bg-background text-ink",
+  // "Registro gratuito", "Pupusería", "Solo pupuserías": naranja oscuro sobre fondo crema (#fff7ed / #9a3412).
+  brand: "border-orange-800/50 bg-orange-50 text-orange-800",
+  // "Opcional": verde grisáceo con borde oscuro.
+  neutral: "border-ink bg-[#e4e7d8] text-ink",
 };
 
 export function Badge({

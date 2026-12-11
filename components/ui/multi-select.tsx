@@ -109,7 +109,7 @@ export function MultiSelect({
             aria-haspopup="listbox"
             aria-controls={open ? listId : undefined}
             onClick={() => setOpen((o) => !o)}
-            className="min-h-7 min-w-24 flex-1 px-1 text-left text-[15px] text-muted outline-none"
+            className="min-h-8 min-w-24 flex-1 px-1 text-left text-[15px] text-muted outline-none"
             {...aria}
           >
             {placeholder}

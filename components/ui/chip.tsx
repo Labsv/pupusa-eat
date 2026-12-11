@@ -21,7 +21,7 @@ export function Chip({
   return (
     <span
       className={cn(
-        "inline-flex h-7 items-center gap-1.5 rounded-full bg-brand px-3 text-sm font-medium text-white",
+        "inline-flex h-8 items-center gap-1.5 rounded-full bg-brand px-3 text-sm font-medium text-white",
         className,
       )}
     >

@@ -14,7 +14,7 @@ export function Card({
 } & Record<string, unknown>) {
   return (
     <Tag
-      className={cn("rounded-card border border-line bg-surface p-5 shadow-card sm:p-6", className)}
+      className={cn("rounded-card border border-line bg-surface p-4 shadow-card sm:p-6", className)}
       {...props}
     >
       {children}
