@@ -1,5 +1,8 @@
+
+'use component';
+
 import { PupusaMap } from "./components/pupusa-map";
-import { obtenerLugaresMapa } from "./lib/lugares";
+import { obtenerLugaresMapa } from "@/lib/lugares";
 
 export default async function Home() {
   // The Maps JavaScript API loads in the browser, so the key reaches the client
@@ -11,18 +14,30 @@ export default async function Home() {
 
   if (!apiKey) {
     return (
-      <main className="flex flex-1 items-center justify-center p-8 font-sans">
-        <p role="alert" className="text-zinc-600 dark:text-zinc-400">
+      <main className="flex flex-1 items-center justify-center p-8">
+        <p role="alert" className="text-muted">
           Falta la variable <code>GOOGLE_MAPS_KEY</code> en el entorno.
         </p>
       </main>
     );
   }
 
-  const lugares = await obtenerLugaresMapa();
+  let lugares;
+  try {
+    lugares = await obtenerLugaresMapa();
+  } catch (error) {
+    return (
+      <main className="flex flex-1 flex-col items-center justify-center gap-2 p-8 text-center">
+        <h1 className="text-lg font-semibold text-ink">No pudimos cargar el mapa</h1>
+        <p role="alert" className="max-w-md text-sm text-muted">
+          {error instanceof Error ? error.message : "Intenta de nuevo en un momento."}
+        </p>
+      </main>
+    );
+  }
 
   return (
-    <main className="relative flex h-dvh flex-col font-sans">
+    <main className="relative flex h-dvh flex-col">
       <PupusaMap apiKey={apiKey} mapId={mapId} lugares={lugares} />
     </main>
   );

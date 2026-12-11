@@ -1,8 +1,8 @@
 import Image from "next/image";
 
 // Ilustraciones del set de íconos del Figma (estilo kawaii). Los archivos viven en
-// public/illustrations/<nombre>.png. Son provisionales (recortes de capturas):
-// cuando haya SVG exportados desde Figma, basta con reemplazar los archivos.
+// public/illustrations/<nombre>.svg (exportados de Figma) o .png (recortes
+// provisionales de capturas, mientras no haya SVG).
 export type IllustrationName =
   | "camara"
   | "pet-friendly"
@@ -17,6 +17,16 @@ export type IllustrationName =
   | "maiz"
   | "arroz";
 
+/** Las que ya tienen el SVG exportado de Figma; el resto sigue en PNG. */
+const CON_SVG = new Set<IllustrationName>([
+  "pet-friendly",
+  "family-friendly",
+  "vegan",
+  "sin-alcohol",
+  "parqueo",
+  "delivery",
+]);
+
 export function Illustration({
   name,
   size = 48,
@@ -28,7 +38,7 @@ export function Illustration({
 }) {
   return (
     <Image
-      src={`/illustrations/${name}.png`}
+      src={`/illustrations/${name}.${CON_SVG.has(name) ? "svg" : "png"}`}
       alt=""
       width={size}
       height={size}
